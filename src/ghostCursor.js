@@ -128,8 +128,8 @@ export function ghostCursor(options) {
 
   let getDelay = () =>
     Math.floor(Math.random() * (maxDelay - minDelay + 1)) + minDelay;
-  let lastTimeParticleAdded = Date.now();
-      interval = getDelay();
+  let lastTimeParticleAdded = Date.now(),
+    interval = getDelay();
 
   function onMouseMove(e) {
     if (randomDelay) {
