@@ -18,6 +18,7 @@ The current effects are:
 - Fairy Dust
 - Clock Cursor
 - Character Cursor
+- Ants Cursor
 
 # How to Set Up Locally/Develop
 
@@ -173,6 +174,19 @@ You can change the color of the following dot in `followingDotCursor` with the `
 
 ```js
 new cursoreffects.followingDotCursor({ color: ["#323232a6"] });
+```
+
+### antsCursor
+
+You can change the number of ants, how close they follow, their speed and their color in `antsCursor`
+
+```js
+new cursoreffects.antsCursor({
+  numberOfAnts: 20,
+  followRange: 60,
+  speed: 1.2,
+  color: "#4a2c0a",
+});
 ```
 
 ### characterCursor

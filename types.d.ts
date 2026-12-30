@@ -4,9 +4,12 @@ export type CursorEffectResult = {
 
 type DefaultOptions = {
     readonly element?: HTMLElement;
+    readonly zIndex?: string;
 }
 
 export type BubbleCursorOptions = {
+    readonly fillColor?: string;
+    readonly strokeColor?: string;
 } & DefaultOptions;
 
 export type CharacterCursorOptions = {
@@ -37,6 +40,7 @@ export type EmojiCursorOptions = {
 
 export type FairyDustCursorOptions = {
     colors?: readonly string[];
+    fairySymbol?: string;
 } & DefaultOptions;
 
 export type FollowingDotCursorOptions = {
