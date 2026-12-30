@@ -1,6 +1,6 @@
 export function emojiCursor(options) {
   const possibleEmoji = (options && options.emoji) || ["😀", "😂", "😆", "😊"];
-  const delay = (options && options.delay) || 16;
+  const delay = options?.delay ?? 16;
   let hasWrapperEl = options && options.element;
   let element = hasWrapperEl || document.body;
 
@@ -8,7 +8,7 @@ export function emojiCursor(options) {
   let height = window.innerHeight;
   const cursor = { x: width / 2, y: width / 2 };
   const lastPos = { x: width / 2, y: width / 2 };
-  let lastTimestamp = 0;
+  let lastTimestamp = -Infinity;
   const particles = [];
   const canvImages = [];
   let canvas, context, animationFrame;
@@ -112,7 +112,8 @@ export function emojiCursor(options) {
   }
 
   function onTouchMove(e) {
-    if (e.touches.length > 0) {
+    if (e.touches.length > 0 && e.timeStamp - lastTimestamp >= delay) {
+      lastTimestamp = e.timeStamp;
       for (let i = 0; i < e.touches.length; i++) {
         addParticle(
           e.touches[i].clientX,
@@ -130,12 +131,12 @@ export function emojiCursor(options) {
   }
 
   function onMouseMove(e) {
-    // Dont run too fast
-    if (e.timeStamp - lastTimestamp < delay) {
-      return;
-    }
-
     window.requestAnimationFrame(() => {
+      // Earlier events in this frame may already have emitted an emoji.
+      if (e.timeStamp - lastTimestamp < delay) {
+        return;
+      }
+
       if (hasWrapperEl) {
         const boundingRect = element.getBoundingClientRect();
         cursor.x = e.clientX - boundingRect.left;
