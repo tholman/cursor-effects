@@ -54,6 +54,7 @@ export function antsCursor(options) {
     }
 
     // Spawn ants at random positions
+    ants.length = 0;
     for (let i = 0; i < numberOfAnts; i++) {
       const x = Math.random() * canvas.width;
       const y = Math.random() * canvas.height;
