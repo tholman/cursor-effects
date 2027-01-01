@@ -229,6 +229,9 @@ export function ghostCursor(options) {
   init();
 
   return {
-    destroy: destroy
+    destroy: function () {
+      prefersReducedMotion.onchange = null;
+      destroy();
+    },
   }
 }

@@ -212,6 +212,9 @@ export function bubbleCursor(options) {
 
 
   return {
-    destroy: destroy
+    destroy: function () {
+      prefersReducedMotion.onchange = null;
+      destroy();
+    },
   }
 }
