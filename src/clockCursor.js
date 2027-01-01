@@ -151,10 +151,6 @@ export function clockCursor(options) {
       canvas.height = height;
     }
 
-    context.font = "10px sans-serif";
-    context.textAlign = "center";
-    context.textBaseline = "middle";
-
     // indivdual positions of the movement and movement deltas
     for (let i = 0; i < sum; i++) {
       dy[i] = 0;
@@ -266,20 +262,27 @@ export function clockCursor(options) {
   }
 
   function updatePositions() {
-    let widthBuffer = 80;
+    const buffer = 80;
+    const maxX = Math.max(width, canvas.width) - buffer;
+    const maxY = Math.max(height, canvas.height) - buffer;
 
     zy[0] = Math.round((dy[0] += (cursor.y - dy[0]) * del));
     zx[0] = Math.round((dx[0] += (cursor.x - dx[0]) * del));
     for (let i = 1; i < sum; i++) {
       zy[i] = Math.round((dy[i] += (zy[i - 1] - dy[i]) * del));
       zx[i] = Math.round((dx[i] += (zx[i - 1] - dx[i]) * del));
-      if (dy[i - 1] >= height - 80) dy[i - 1] = height - 80;
-      if (dx[i - 1] >= width - widthBuffer) dx[i - 1] = width - widthBuffer;
+      if (dy[i - 1] >= maxY) dy[i - 1] = maxY;
+      if (dx[i - 1] >= maxX) dx[i - 1] = maxX;
     }
   }
 
   function updateParticles() {
-    context.clearRect(0, 0, width, height);
+    context.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Resizing the canvas resets these, so set them each frame
+    context.font = "10px sans-serif";
+    context.textAlign = "center";
+    context.textBaseline = "middle";
 
     const time = new Date();
     const secs = time.getSeconds();
@@ -358,7 +361,7 @@ export function clockCursor(options) {
   }
 
   function destroy() {
-    canvas.remove();
+    canvas?.remove();
     cancelAnimationFrame(animationFrame);
     if ("onpointermove" in window && "onpointerenter" in window) {
       element.removeEventListener("pointerenter", onPointerMove);
@@ -376,6 +379,9 @@ export function clockCursor(options) {
   init();
 
   return {
-    destroy: destroy,
+    destroy: function () {
+      prefersReducedMotion.onchange = null;
+      destroy();
+    },
   };
 }

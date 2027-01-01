@@ -119,10 +119,13 @@ export function snowflakeCursor(options) {
 
   function onTouchMove(e) {
     if (e.touches.length > 0) {
+      const boundingRect = hasWrapperEl
+        ? element.getBoundingClientRect()
+        : { left: 0, top: 0 };
       for (let i = 0; i < e.touches.length; i++) {
         addParticle(
-          e.touches[i].clientX,
-          e.touches[i].clientY,
+          e.touches[i].clientX - boundingRect.left,
+          e.touches[i].clientY - boundingRect.top,
           canvImages[Math.floor(Math.random() * canvImages.length)]
         );
       }
@@ -160,7 +163,7 @@ export function snowflakeCursor(options) {
       return;
     }
 
-    context.clearRect(0, 0, width, height);
+    context.clearRect(0, 0, canvas.width, canvas.height);
 
     // Update
     for (let i = 0; i < particles.length; i++) {
@@ -175,7 +178,7 @@ export function snowflakeCursor(options) {
     }
 
     if (particles.length == 0) {
-      context.clearRect(0, 0, width, height);
+      context.clearRect(0, 0, canvas.width, canvas.height);
     }
   }
 
@@ -185,7 +188,7 @@ export function snowflakeCursor(options) {
   }
 
   function destroy() {
-    canvas.remove();
+    canvas?.remove();
     cancelAnimationFrame(animationFrame);
     if ("onpointermove" in window && "onpointerenter" in window) {
       element.removeEventListener("pointerenter", onPointerMove);
@@ -247,6 +250,9 @@ export function snowflakeCursor(options) {
   init();
 
   return {
-    destroy: destroy
+    destroy: function () {
+      prefersReducedMotion.onchange = null;
+      destroy();
+    },
   }
 }

@@ -34,10 +34,6 @@ export function textFlag(options) {
 
   let canvas, context, animationFrame;
 
-  const size = options?.size || 3;
-
-  let cursorsInitted = false;
-
   const prefersReducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   );
@@ -152,7 +148,7 @@ export function textFlag(options) {
   }
 
   function updateParticles() {
-    context.clearRect(0, 0, width, height);
+    context.clearRect(0, 0, canvas.width, canvas.height);
 
     angle += 0.15;
     let locX = radiusX * Math.cos(angle);
@@ -181,7 +177,7 @@ export function textFlag(options) {
   }
 
   function destroy() {
-    canvas.remove();
+    canvas?.remove();
     cancelAnimationFrame(animationFrame);
     if ("onpointermove" in window && "onpointerenter" in window) {
       element.removeEventListener("pointerenter", onPointerMove);
@@ -199,6 +195,9 @@ export function textFlag(options) {
   init();
 
   return {
-    destroy: destroy,
+    destroy: function () {
+      prefersReducedMotion.onchange = null;
+      destroy();
+    },
   };
 }

@@ -149,7 +149,7 @@ export function trailingCursor(options) {
   }
 
   function updateParticles() {
-    context.clearRect(0, 0, width, height);
+    context.clearRect(0, 0, canvas.width, canvas.height);
 
     let x = cursor.x;
     let y = cursor.y;
@@ -171,7 +171,7 @@ export function trailingCursor(options) {
   }
 
   function destroy() {
-    canvas.remove();
+    canvas?.remove();
     cancelAnimationFrame(animationFrame);
 
     if ("onpointermove" in window && "onpointerenter" in window) {
@@ -196,6 +196,9 @@ export function trailingCursor(options) {
     this.image = image;
 
     this.move = function (context) {
+      // Image is still loading, or failed to load
+      if (!this.image.naturalWidth) return;
+
       context.drawImage(
         this.image,
         this.position.x, // - (this.canv.width / 2) * scale,
@@ -207,6 +210,9 @@ export function trailingCursor(options) {
   init();
 
   return {
-    destroy: destroy
+    destroy: function () {
+      prefersReducedMotion.onchange = null;
+      destroy();
+    },
   }
 }

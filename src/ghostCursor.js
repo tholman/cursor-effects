@@ -159,7 +159,7 @@ export function ghostCursor(options) {
       return;
     }
     
-    context.clearRect(0, 0, width, height);
+    context.clearRect(0, 0, canvas.width, canvas.height);
 
     // Update
     for (let i = 0; i < particles.length; i++) {
@@ -174,7 +174,7 @@ export function ghostCursor(options) {
     }
 
     if (particles.length == 0) {
-      context.clearRect(0, 0, width, height);
+      context.clearRect(0, 0, canvas.width, canvas.height);
     }
   }
 
@@ -184,7 +184,7 @@ export function ghostCursor(options) {
   }
 
   function destroy() {
-    canvas.remove();
+    canvas?.remove();
     cancelAnimationFrame(animationFrame);
     if ("onpointermove" in window && "onpointerenter" in window) {
       element.removeEventListener("pointerenter", onPointerMove);
@@ -217,6 +217,9 @@ export function ghostCursor(options) {
         0
       );
 
+      // Image is still loading, or failed to load
+      if (!this.image.naturalWidth) return;
+
       context.globalAlpha = opacity;
       context.drawImage(
         this.image,
@@ -229,6 +232,9 @@ export function ghostCursor(options) {
   init();
 
   return {
-    destroy: destroy
+    destroy: function () {
+      prefersReducedMotion.onchange = null;
+      destroy();
+    },
   }
 }

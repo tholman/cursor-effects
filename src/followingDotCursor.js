@@ -122,7 +122,7 @@ export function followingDotCursor(options) {
   }
 
   function updateDot() {
-    context.clearRect(0, 0, width, height);
+    context.clearRect(0, 0, canvas.width, canvas.height);
 
     dot.moveTowards(cursor.x, cursor.y, context);
   }
@@ -133,7 +133,7 @@ export function followingDotCursor(options) {
   }
 
   function destroy() {
-    canvas.remove();
+    canvas?.remove();
     cancelAnimationFrame(animationFrame);
     if ("onpointermove" in window && "onpointerenter" in window) {
       element.removeEventListener("pointerenter", onPointerMove);
@@ -168,6 +168,9 @@ export function followingDotCursor(options) {
   init();
 
   return {
-    destroy: destroy
+    destroy: function () {
+      prefersReducedMotion.onchange = null;
+      destroy();
+    },
   }
 }

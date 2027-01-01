@@ -68,9 +68,11 @@ export function fairyDustCursor(options) {
       let bgContext = bgCanvas.getContext("2d");
 
       bgCanvas.width = measurements.width;
-      bgCanvas.height =
+      bgCanvas.height = Math.max(
         measurements.actualBoundingBoxAscent +
-        measurements.actualBoundingBoxDescent;
+          measurements.actualBoundingBoxDescent,
+        1
+      );
 
       bgContext.fillStyle = color;
       bgContext.textAlign = "center";
@@ -194,7 +196,7 @@ export function fairyDustCursor(options) {
       return;
     }
 
-    context.clearRect(0, 0, width, height);
+    context.clearRect(0, 0, canvas.width, canvas.height);
 
     // Update
     for (let i = 0; i < particles.length; i++) {
@@ -209,7 +211,7 @@ export function fairyDustCursor(options) {
     }
 
     if (particles.length == 0) {
-      context.clearRect(0, 0, width, height);
+      context.clearRect(0, 0, canvas.width, canvas.height);
     }
   }
 
@@ -233,7 +235,7 @@ export function fairyDustCursor(options) {
       element.removeEventListener("touchmove", onTouchMove);
       element.removeEventListener("touchstart", onTouchMove);
     }
-    window.addEventListener("resize", onWindowResize);
+    window.removeEventListener("resize", onWindowResize);
   };
 
   function Particle(x, y, canvasItem) {
@@ -269,6 +271,9 @@ export function fairyDustCursor(options) {
   init();
 
   return {
-    destroy: destroy
+    destroy: function () {
+      prefersReducedMotion.onchange = null;
+      destroy();
+    },
   }
 }

@@ -12,7 +12,6 @@ export function antsCursor(options) {
   const followRange = options?.followRange || 60;
   const antColor = options?.color || "#4a2c0a";
   const antSpeed = options?.speed || 1.2;
-  const lineFormationSpeed = options?.lineFormationSpeed || 0.12;
 
   const prefersReducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
@@ -54,6 +53,7 @@ export function antsCursor(options) {
     }
 
     // Spawn ants at random positions
+    ants.length = 0;
     for (let i = 0; i < numberOfAnts; i++) {
       const x = Math.random() * canvas.width;
       const y = Math.random() * canvas.height;
@@ -211,7 +211,7 @@ export function antsCursor(options) {
   }
 
   function destroy() {
-    canvas.remove();
+    canvas?.remove();
     cancelAnimationFrame(animationFrame);
     if ("onpointermove" in window && "onpointerenter" in window) {
       element.removeEventListener("pointerenter", onPointerMove);
@@ -370,6 +370,9 @@ export function antsCursor(options) {
   init();
 
   return {
-    destroy: destroy
+    destroy: function () {
+      prefersReducedMotion.onchange = null;
+      destroy();
+    },
   };
 }
