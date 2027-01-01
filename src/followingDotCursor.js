@@ -122,7 +122,7 @@ export function followingDotCursor(options) {
   }
 
   function updateDot() {
-    context.clearRect(0, 0, width, height);
+    context.clearRect(0, 0, canvas.width, canvas.height);
 
     dot.moveTowards(cursor.x, cursor.y, context);
   }

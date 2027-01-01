@@ -152,7 +152,7 @@ export function textFlag(options) {
   }
 
   function updateParticles() {
-    context.clearRect(0, 0, width, height);
+    context.clearRect(0, 0, canvas.width, canvas.height);
 
     angle += 0.15;
     let locX = radiusX * Math.cos(angle);

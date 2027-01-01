@@ -262,15 +262,17 @@ export function clockCursor(options) {
   }
 
   function updatePositions() {
-    let widthBuffer = 80;
+    const buffer = 80;
+    const maxX = Math.max(width, canvas.width) - buffer;
+    const maxY = Math.max(height, canvas.height) - buffer;
 
     zy[0] = Math.round((dy[0] += (cursor.y - dy[0]) * del));
     zx[0] = Math.round((dx[0] += (cursor.x - dx[0]) * del));
     for (let i = 1; i < sum; i++) {
       zy[i] = Math.round((dy[i] += (zy[i - 1] - dy[i]) * del));
       zx[i] = Math.round((dx[i] += (zx[i - 1] - dx[i]) * del));
-      if (dy[i - 1] >= height - 80) dy[i - 1] = height - 80;
-      if (dx[i - 1] >= width - widthBuffer) dx[i - 1] = width - widthBuffer;
+      if (dy[i - 1] >= maxY) dy[i - 1] = maxY;
+      if (dx[i - 1] >= maxX) dx[i - 1] = maxX;
     }
   }
 

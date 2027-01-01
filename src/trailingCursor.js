@@ -149,7 +149,7 @@ export function trailingCursor(options) {
   }
 
   function updateParticles() {
-    context.clearRect(0, 0, width, height);
+    context.clearRect(0, 0, canvas.width, canvas.height);
 
     let x = cursor.x;
     let y = cursor.y;

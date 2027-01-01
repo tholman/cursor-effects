@@ -130,7 +130,7 @@ export function bubbleCursor(options) {
       return;
     }
 
-    context.clearRect(0, 0, width, height);
+    context.clearRect(0, 0, canvas.width, canvas.height);
 
     // Update
     for (let i = 0; i < particles.length; i++) {
@@ -145,7 +145,7 @@ export function bubbleCursor(options) {
     }
 
     if (particles.length == 0) {
-      context.clearRect(0, 0, width, height);
+      context.clearRect(0, 0, canvas.width, canvas.height);
     }
   }
 
