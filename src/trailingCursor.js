@@ -196,6 +196,9 @@ export function trailingCursor(options) {
     this.image = image;
 
     this.move = function (context) {
+      // Image is still loading, or failed to load
+      if (!this.image.naturalWidth) return;
+
       context.drawImage(
         this.image,
         this.position.x, // - (this.canv.width / 2) * scale,

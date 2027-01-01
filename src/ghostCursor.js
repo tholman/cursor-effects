@@ -217,6 +217,9 @@ export function ghostCursor(options) {
         0
       );
 
+      // Image is still loading, or failed to load
+      if (!this.image.naturalWidth) return;
+
       context.globalAlpha = opacity;
       context.drawImage(
         this.image,

@@ -68,9 +68,11 @@ export function fairyDustCursor(options) {
       let bgContext = bgCanvas.getContext("2d");
 
       bgCanvas.width = measurements.width;
-      bgCanvas.height =
+      bgCanvas.height = Math.max(
         measurements.actualBoundingBoxAscent +
-        measurements.actualBoundingBoxDescent;
+          measurements.actualBoundingBoxDescent,
+        1
+      );
 
       bgContext.fillStyle = color;
       bgContext.textAlign = "center";
