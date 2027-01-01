@@ -19,8 +19,7 @@
     "types.d.ts"
   ],
   "publishConfig": {
-    "access": "public",
-    "directory": "dist"
+    "access": "public"
   },
   "repository": {
     "type": "git",
@@ -34,7 +33,7 @@
   "homepage": "https://github.com/tholman/cursor-effects#readme",
   "devDependencies": {
     "@rollup/plugin-terser": "^1.1.0",
-    "rollup": "^3.29.5"
+    "rollup": "^5.2.1"
   },
   "scripts": {
     "build": "rollup -c",
