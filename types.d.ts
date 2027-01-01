@@ -19,7 +19,11 @@ export type CharacterCursorOptions = {
     readonly font?: string;
     readonly characterLifeSpanFunction?: () => number;
     readonly initialCharacterVelocityFunction?: () => { readonly x: number; readonly y: number };
-    readonly characterScalingFunction?: () => number;
+    readonly characterVelocityChangeFunctions?: {
+        readonly x_func: (age: number, lifeSpan: number) => number;
+        readonly y_func: (age: number, lifeSpan: number) => number;
+    };
+    readonly characterScalingFunction?: (age: number, lifeSpan: number) => number;
     readonly characterNewRotationDegreesFunction?: (age: number, lifeSpan: number) => number;
 } & DefaultOptions;
 
@@ -51,6 +55,7 @@ export type GhostCursorOptions = {
     readonly randomDelay?: boolean;
     readonly minDelay?: number;
     readonly maxDelay?: number;
+    readonly lifeSpan?: number;
     readonly image?: string;
 } & DefaultOptions;
 
