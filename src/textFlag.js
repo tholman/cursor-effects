@@ -34,10 +34,6 @@ export function textFlag(options) {
 
   let canvas, context, animationFrame;
 
-  const size = options?.size || 3;
-
-  let cursorsInitted = false;
-
   const prefersReducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   );

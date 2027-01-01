@@ -70,7 +70,6 @@ export type SpringyEmojiCursorOptions = {
 export type TextFlagOptions = {
     readonly text?: string;
     readonly color?: string;
-    readonly size?: number;
     readonly font?: string;
     readonly textSize?: number;
     readonly gap?: number;
@@ -87,7 +86,6 @@ export type AntsCursorOptions = {
     readonly followRange?: number;
     readonly color?: string;
     readonly speed?: number;
-    readonly lineFormationSpeed?: number;
 } & DefaultOptions;
 
 export function bubbleCursor(options?: BubbleCursorOptions): CursorEffectResult;

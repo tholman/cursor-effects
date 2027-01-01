@@ -12,7 +12,6 @@ export function antsCursor(options) {
   const followRange = options?.followRange || 60;
   const antColor = options?.color || "#4a2c0a";
   const antSpeed = options?.speed || 1.2;
-  const lineFormationSpeed = options?.lineFormationSpeed || 0.12;
 
   const prefersReducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
