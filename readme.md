@@ -88,9 +88,8 @@ A few of these have custom options as well (if you are interested in more option
 You can change the cursor image in `ghostCursor`
 
 ```js
-  new cursoreffects.ghostCursor(
-  {image:"https://www.cursor.cc/cursor/820/63/cursor.png"}
-  );
+new cursoreffects.ghostCursor({
+  image: "https://www.cursor.cc/cursor/820/63/cursor.png",
 });
 ```
 
@@ -151,7 +150,7 @@ You can change the `textFlag`'s text with the `text` option (String),
 and color of the text with the `color` option (hex)
 
 ```js
-new textFlag({ text: "test", color: ["#FF6800"] });
+new textFlag({ text: "test", color: "#FF6800" });
 ```
 
 ## Accessibility
@@ -173,7 +172,7 @@ new cursoreffects.trailingCursor({
 You can change the color of the following dot in `followingDotCursor` with the `color` option (hex)
 
 ```js
-new cursoreffects.followingDotCursor({ color: ["#323232a6"] });
+new cursoreffects.followingDotCursor({ color: "#323232a6" });
 ```
 
 ### antsCursor
@@ -222,7 +221,6 @@ new cursoreffects.characterCursor({
   },
   characterNewRotationDegreesFunction: function (age, lifeSpan) {
     let lifeLeft = lifeSpan - age;
-    console.log(age, lifeSpan);
     return lifeLeft / 5;
   },
 });
