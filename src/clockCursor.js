@@ -151,10 +151,6 @@ export function clockCursor(options) {
       canvas.height = height;
     }
 
-    context.font = "10px sans-serif";
-    context.textAlign = "center";
-    context.textBaseline = "middle";
-
     // indivdual positions of the movement and movement deltas
     for (let i = 0; i < sum; i++) {
       dy[i] = 0;
@@ -279,7 +275,12 @@ export function clockCursor(options) {
   }
 
   function updateParticles() {
-    context.clearRect(0, 0, width, height);
+    context.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Resizing the canvas resets these, so set them each frame
+    context.font = "10px sans-serif";
+    context.textAlign = "center";
+    context.textBaseline = "middle";
 
     const time = new Date();
     const secs = time.getSeconds();
