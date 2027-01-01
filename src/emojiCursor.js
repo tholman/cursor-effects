@@ -114,10 +114,13 @@ export function emojiCursor(options) {
   function onTouchMove(e) {
     if (e.touches.length > 0 && e.timeStamp - lastTimestamp >= delay) {
       lastTimestamp = e.timeStamp;
+      const boundingRect = hasWrapperEl
+        ? element.getBoundingClientRect()
+        : { left: 0, top: 0 };
       for (let i = 0; i < e.touches.length; i++) {
         addParticle(
-          e.touches[i].clientX,
-          e.touches[i].clientY,
+          e.touches[i].clientX - boundingRect.left,
+          e.touches[i].clientY - boundingRect.top,
           canvImages[Math.floor(Math.random() * canvImages.length)]
         );
       }
